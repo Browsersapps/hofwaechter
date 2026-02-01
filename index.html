@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Hofwächter</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f2f2f7;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 15px;
+}
+#arrow {
+  font-size: 80px;
+}
+button, input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🧭 Mission Hofwächter</h1>
+
+<div class="card" id="story">
+<p>
+Der Hof liegt zwischen Wald und Feld.<br>
+Drei alte Waidzeichen schützen ihn.<br><br>
+Kinder lesen die Zeichen.<br>
+Erwachsene führen den Weg.<br><br>
+Nur gemeinsam gelingt die Mission.
+</p>
+<button onclick="startMission()">Mission starten</button>
+</div>
+
+<div class="card" id="nav" style="display:none">
+<p><strong>Station:</strong> <span id="station"></span></p>
+<div id="arrow">⬆️</div>
+<p>Entfernung: <span id="distance">–</span> m</p>
+</div>
+
+<div class="card" id="riddle" style="display:none">
+<p id="riddleText"></p>
+<input id="answer">
+<button onclick="solveRiddle()">Antwort prüfen</button>
+</div>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
